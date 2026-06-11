@@ -1,0 +1,91 @@
+/*----------------------------------------*/
+/*    Video Section                      */
+/*----------------------------------------*/
+
+.rts-video-area {
+    .rts-video-wrapper {
+        position: relative;
+        height: 100%;
+        z-index: 1;
+        max-width: max-content;
+
+        .video-img {
+            border-radius: 9px;
+        }
+
+        .video-shape {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -1px;
+        }
+
+        .play-btn {
+            @include flex;
+            width: 172px;
+            height: 172px;
+            border-radius: 50%;
+            background: rgba(212, 101, 57, 0.74);
+            position: absolute;
+            left: 50%;
+            transform: translate(-51%, -50%);
+            bottom: -130px;
+
+            @include mq(max-xl) {
+                width: 160px;
+                height: 160px;
+                bottom: -110px;
+            }
+
+            @include mq(max-lg) {
+                width: 120px;
+                height: 120px;
+                bottom: -85px;
+            }
+
+            @include mq(max-md) {
+                width: 90px;
+                height: 90px;
+                bottom: -65px;
+
+            }
+
+            @include mq(max-sm) {
+                width: 82px;
+                height: 82px;
+                bottom: -75px;
+            }
+
+            @media(max-width:350px) {
+                width: 60px;
+                height: 60px;
+                bottom: -50px;
+            }
+
+            .icon-play {
+                @include mq(max-lg) {
+                    width: 30px;
+                }
+
+                @include mq(max-sm) {
+                    width: 15px;
+                }
+            }
+
+            .circle {
+                position: absolute;
+                animation: spin 9s linear infinite;
+            }
+
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,114 @@
+/*----------------------------------------*/
+/*    Services Section                   */
+/*----------------------------------------*/
+
+.rts-services-area {
+    .section-title {
+        .title {
+            color: var(--color-white);
+            margin-bottom: 70px;
+        }
+    }
+
+    .rts-services-wrapper {
+        .row {
+            .col-lg-3:nth-child(odd) {
+                .rts-services-item {
+                    margin-top: 50px;
+
+                    @include mq(max-lg) {
+                        margin-top: 0;
+                    }
+                }
+            }
+        }
+
+        &.is__sidebar {
+            .row {
+                .col-xl-3:nth-child(odd) {
+                    .rts-services-item {
+                        margin-top: 50px;
+
+                        @include mq(max-lg) {
+                            margin-top: 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        .rts-services-item {
+            position: relative;
+            overflow: hidden;
+
+            .rts-thumb {
+                img {
+                    border-radius: 6px;
+                }
+            }
+
+            .rts-content {
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                padding: 25px 30px;
+                background: linear-gradient(90deg, #827061 0%, #987A60 36.06%, #655445 67.01%, #68594C 100%);
+                opacity: 0.8;
+                border-radius: 0px 0px 6px 6px;
+
+                @include mq(max-xxl) {
+                    padding: 25px 20px;
+                }
+
+                @include mq(max-xl) {
+                    padding: 20px;
+                }
+
+                .title {
+                    font-size: 23px;
+                    color: var(--color-white);
+                    @include rts-transition;
+
+                    @include mq(max-xxl) {
+                        font-size: 20px;
+                    }
+
+                    @include mq(max-xl) {
+                        font-size: 16px;
+                        line-height: 1;
+                    }
+
+                    @include mq(max-lg) {
+                        font-size: 24px;
+                    }
+
+                    @include mq(max-md) {
+                        font-size: 19px;
+                    }
+
+                    @include mq(max-sm) {
+                        font-size: 24px;
+                    }
+
+                    &:hover {
+                        color: var(--theme-color);
+                    }
+                }
+
+                .desc {
+                    color: var(--color-white);
+                    margin-top: 15px;
+
+                    @include mq(max-xl) {
+                        font-size: 14px;
+                    }
+
+                    @include mq(max-lg) {
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+    }
+}

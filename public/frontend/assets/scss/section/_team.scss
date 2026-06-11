@@ -1,0 +1,41 @@
+/*----------------------------------------*/
+/*   Team Section */
+/*----------------------------------------*/
+.rts-team-area {
+    .rts-team-wrapper {
+        .single-team-item {
+            @include flex-center;
+            gap: 30px;
+
+            @include mq(max-xl) {
+                gap: 20px;
+            }
+
+            @include mq(max-md) {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .team-thumb {
+                img {
+                    border-radius: 50%;
+                }
+
+                @include mq(max-xl) {
+                    max-width: 100px;
+                }
+            }
+
+            .team-info {
+                .title {
+                    margin-bottom: 10px;
+                    @include rts-transition;
+
+                    &:hover {
+                        color: var(--theme-color-2);
+                    }
+                }
+            }
+        }
+    }
+}

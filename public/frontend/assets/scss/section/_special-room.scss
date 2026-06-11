@@ -1,0 +1,91 @@
+/*----------------------------------------*/
+/*    Special Room Section                */
+/*----------------------------------------*/
+
+.rts-special-room-area {
+    .rts-special-room-wrapper {
+        .special-img {
+            @include flex;
+            align-items: end;
+            gap: 30px;
+
+            .left {
+                height: 430px;
+                width: 100%;
+                border-radius: 16px;
+                overflow: hidden;
+            }
+
+            .right {
+                height: 470px;
+                width: 100%;
+                border-radius: 16px;
+                overflow: hidden;
+            }
+        }
+
+        .special-content {
+            margin-left: 50px;
+
+            @include mq(max-xl){
+                margin-left: 20px;
+            }
+
+            @include mq(max-lg) {
+                margin-left: 0;
+            }
+
+            .title {
+                @include mq(max-xl){
+                    font-size: 45px;
+                }
+
+                @include mq(max-sm){
+                    font-size: 30px;
+                }
+            }
+
+            p {
+                font-size: 18px;
+                margin: 35px 0 25px;
+
+                @include mq(max-sm){
+                    margin: 25px 0 15px;
+                }
+            }
+
+            .room-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 30px;
+
+                li {
+                    font-size: 18px;
+                    width: 48%;
+
+                    @include mq(max-xl){
+                        font-size: 16px;
+                    }
+
+                    @include mq(max-sm){
+                        width: 100%;
+                    }
+
+                    span {
+                        display: inline-block;
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 50%;
+                        background: var(--theme-color-2);
+                        margin-right: 10px;
+                    }
+                }
+            }
+
+            .price {
+                color: var(--theme-color-2);
+            }
+        }
+    }
+}

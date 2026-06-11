@@ -1,0 +1,29 @@
+/*----------------------------------------*/
+/*   Section Title */
+/*----------------------------------------*/
+
+.section-title {
+    img {
+        margin-bottom: 25px;
+    }
+
+    .title {
+        margin-bottom: 30px;
+    }
+}
+
+.section-title-area {
+    @include flex-between;
+    align-items: end;
+
+    @include mq(max-sm){
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .section-title {
+        .title {
+            margin-bottom: 0;
+        }
+    }
+}

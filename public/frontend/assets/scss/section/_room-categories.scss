@@ -1,0 +1,56 @@
+/*----------------------------------------*/
+/*    Room Categories Section             */
+/*----------------------------------------*/
+
+.rts-room-categories-area {
+    .rts-room-categories-wrapper {
+        .rts-room-categories-item {
+            position: relative;
+            overflow: hidden;
+
+            @include mq(max-lg){
+                margin-bottom: 30px;
+            }
+
+            .rts-thumb {
+                img {
+                    border-radius: 16px;
+                }
+            }
+            .rts-content {
+                position: absolute;
+                bottom: 40px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100%;
+                text-align: center;
+                
+                .title {
+                    color: var(--color-white);
+                    margin-bottom: 15px;
+                    @include rts-transition;
+
+                    @include mq(max-xl){
+                        font-size: 30px;
+                        line-height: 1;
+                    } 
+
+                    &:hover {
+                        color: var(--theme-color-2);
+                    }
+                }
+
+                .room-meta {
+                    color: var(--color-white);
+                    font-size: 24px;
+                    font-family: var(--font-primary);
+                    font-weight: 400;
+
+                    img {
+                        margin-left: 10px;
+                    }
+                }
+            }
+        }
+    }
+}

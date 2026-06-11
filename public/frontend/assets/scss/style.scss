@@ -1,0 +1,83 @@
+/*
+Template Name: Metroluxe Luxury Hotel HTML Template 
+Author: ThemeWant
+Author URI: https://themeforest.net/user/themewant
+Tags: Hotel, Resturant, Spa, Message, Honeymoon, Booking
+Version: 1.0
+
+
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS
+----------------------------------------------------------------
+01. Variables
+02. Mixins
+03. Reset
+04. Typography
+05. Spacing
+06. Common
+07. Button
+08. Breadcrumbs
+09. Preloader
+10. Back To Top
+11. Section Title
+12. Room Search
+13. Header
+14. Nav
+15. Offcanvas
+16. Sidebar
+17. Footer
+18. Banner
+19. About
+20. Facilities
+21. Room Categories
+22. Services
+23. Rooms
+24. Special Room
+25. Testimonial
+26. Video
+27. Booking Form
+28. Blog
+29. Team
+30. Attractions
+31. Gallery
+32. Hotel
+33. Amenities
+34. Contact
+----------------------------------------------------------------*/
+
+
+
+@import "utils/variables";
+@import "utils/mixins";
+@import "utils/reset";
+@import "utils/typgraphy";
+@import "utils/spacing";
+@import "components/common";
+@import "components/button";
+@import "components/breadcrumbs";
+@import "components/preloader";
+@import "components/backToTop";
+@import "components/section-title";
+@import "components/room-search";
+@import "layout/header/header";
+@import "layout/header/nav";
+@import "layout/header/offcanvas";
+@import "layout/header/sidebar";
+@import "layout/footer/footer";
+@import "section/banner";
+@import "section/about";
+@import "section/facilities";
+@import "section/room-categories";
+@import "section/services";
+@import "section/rooms";
+@import "section/special-room";
+@import "section/testimonial";
+@import "section/video";
+@import "section/booking-form";
+@import "section/blog";
+@import "section/team";
+@import "section/attractions";
+@import "section/gallery";
+@import "section/hotel";
+@import "section/amenities";
+@import "section/contact";

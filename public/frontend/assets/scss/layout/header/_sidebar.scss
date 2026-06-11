@@ -1,0 +1,270 @@
+/*----------------------------------------*/
+/*   Sidebar */
+/*----------------------------------------*/
+
+.rts-sidebar-area {
+    position: fixed;
+    width: 20%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: var(--theme-color-3);
+    z-index: 9999;
+    padding: 30px 60px;
+    overflow-y: scroll;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+
+    @include mq(max-xxl) {
+        padding: 30px 20px;
+    }
+
+    @include mq(max-lg) {
+        display: none;
+    }
+
+
+    &.is__dark {
+        background: var(--theme-color-4);
+
+        .top {
+            .one {
+                display: none;
+            }
+
+            .two {
+                display: block;
+            }
+        }
+
+        .rts-sidebar-mobile-menu {
+            ul {
+                li {
+                    a {
+                        color: var(--color-white);
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                    }
+
+                    &.has-dropdown {
+                        >a::after {
+                            color: var(--color-white);
+                        }
+
+                        ul.sub-menu {
+                            li {
+                                a {
+                                    color: var(--color-white);
+                                    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .bottom {
+            .rts-btn {
+                color: var(--color-white);
+                border-color: var(--color-white);
+
+                &:hover {
+                    border-color: transparent;
+                }
+            }
+
+            .icon-info {
+                .rts-social {
+                    @include flex-center;
+                    gap: 10px;
+
+                    a {
+                        @include flex;
+                        min-width: 40px;
+                        height: 40px;
+                        color: var(--color-white);
+                        background: var(--theme-color-2);
+                        border-radius: 10px;
+                    }
+                }
+
+                .phone-icon {
+
+                    .phone-info {
+
+                        span {
+                            color: var(--color-white);
+                        }
+
+                        h6 {
+                            a {
+                                color: var(--color-white);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .top {
+        text-align: center;
+        margin-bottom: 40px;
+
+        .two {
+            display: none;
+        }
+    }
+
+    .rts-sidebar-mobile-menu {
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+
+            li {
+                position: relative;
+                margin: 0;
+
+                a {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 12px 0;
+                    color: var(--theme-color);
+                    font-size: 16px;
+                    font-family: var(--font-primary);
+                    border-bottom: 1px solid rgb(205 199 199 / 51%);
+                    @include rts-transition;
+
+                    &:hover {
+                        color: var(--theme-color-2);
+                    }
+                }
+
+                &.has-dropdown {
+                    >a::after {
+                        content: '\f078';
+                        font-family: 'Font Awesome 6 Pro' !important;
+                        font-weight: 400;
+                        font-size: 16px;
+                        color: var(--theme-color);
+                        pointer-events: none;
+                        transition: transform 0.3s ease;
+                    }
+
+                    &.active>a::after {
+                        transform: rotate(180deg);
+                    }
+
+                    ul.sub-menu {
+                        display: none;
+                        padding-left: 20px;
+                        margin: 0;
+
+                        li {
+                            margin: 0;
+
+                            a {
+                                padding: 8px 0;
+                                font-size: 16px;
+                                font-family: var(--font-primary);
+                                color: var(--theme-color);
+                                border-bottom: 1px solid rgb(205 199 199 / 51%);
+                                @include rts-transition;
+
+                                &:hover {
+                                    color: var(--theme-color-2);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .bottom {
+        margin-top: 80px;
+
+        .rts-btn {
+            border: 1px solid var(--para-color);
+
+            &::before {
+                background: var(--theme-color-2);
+            }
+
+            &:hover {
+                color: var(--color-white) !important;
+                border-color: transparent;
+            }
+        }
+
+        .icon-info {
+            .rts-social {
+                @include flex-center;
+                gap: 10px;
+
+                a {
+                    @include flex;
+                    width: 40px;
+                    height: 40px;
+                    color: var(--color-white);
+                    background: var(--theme-color-2);
+                    border-radius: 10px;
+                }
+            }
+
+            .phone-icon {
+                margin: 50px 0;
+                @include flex-center;
+                gap: 16px;
+
+                @include mq(max-xxl) {
+                    margin: 50px 0;
+                    gap: 10px;
+                }
+
+                .icon {
+                    @include flex;
+                    width: 50px;
+                    height: 50px;
+                    color: var(--color-white);
+                    background: var(--theme-color-2);
+                    border-radius: 10px;
+
+                    @include mq(max-xxxl){
+                        width: 40px;
+                        height: 40px;
+                    }
+
+                    i {
+                        font-size: 24px;
+                    }
+                }
+
+                .phone-info {
+                    span {
+                        font-size: 20px;
+                        color: var(--para-color);
+                        font-family: "Jost", sans-serif;
+                        font-weight: 400;
+                    }
+
+                    h6 {
+                        font-family: var(--font-secondary);
+                        font-weight: 600;
+
+                        @media(max-width:1800px){
+                            font-size: 18px;
+                        }
+
+                        @include mq(max-xxxl){
+                            font-size: 15px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,259 @@
+/*----------------------------------------*/
+/*   Room Search */
+/*----------------------------------------*/
+
+.rts-room-search-area {
+    margin-top: 50px;
+    padding: 30px 50px 30px 70px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    &.floating-search{
+        margin-top: -285px;
+        margin-bottom: 160px;
+        @include mq(max-lg){
+            margin-bottom: 80px;
+        }
+        @include mq(max-md){
+            margin-top: 70px;
+            margin-bottom: 0;
+        }
+        .rts-room-search-wrapper .room-search-item {
+            @include mq(max-md){
+                text-align: start;
+                input{
+                    text-align: start !important;
+                }
+                .user-count .userVal{
+                    text-align: center !important;
+                }
+            }
+            @include mq(max-md){
+                padding: 0
+            }
+        }
+    }
+    &.home-banner{
+        @include mq(max-md){
+            display: none;
+        }
+    }
+
+    @include mq(max-xl) {
+        padding: 30px;
+    }
+
+    &::before {
+        @include before;
+        background: var(--linear-bg-color);
+        opacity: 0.3;
+        border: 1px solid #ffffff;
+        backdrop-filter: blur(3px);
+        border-radius: 16px;
+        z-index: -1;
+        @include mq(max-md){
+            opacity: 1;
+            border: 1px solid transparent;
+        }
+    }
+
+    &.v3 {
+        padding: 30px 215px;
+        margin-top: -128px;
+        @include mq(max-xxl){
+            padding: 30px 150px;
+        }
+        
+        @include mq(max-xl){
+            padding: 30px 100px;
+            margin-top: -128px;
+        }
+        
+        @include mq(max-lg){
+            padding: 30px 50px;
+            margin-top: -206px;
+        }
+
+        @include mq(max-md){
+            padding: 30px 30px;
+            margin: 70px 30px 0 30px;
+        }
+
+        &::before {
+            border-radius: 0;
+            border-color: transparent;
+            border-top: 1px solid #ffffff;
+            @include mq(max-md){
+                border-radius: 16px;
+            }
+        }
+        .rts-room-search-wrapper .room-search-item {
+            @include mq(max-lg){
+                text-align: start;
+                padding-left: 35px;
+                &:first-child{
+                    padding-left: 0;
+                }
+                input{
+                    text-align: start !important;
+                }
+                .user-count .userVal{
+                    text-align: center !important;
+                }
+            }
+            @include mq(max-md){
+                padding: 0
+            }
+            &:first-child{
+                @media(max-width:450px){
+                    padding-left: 10px;
+                }
+            }
+        }
+    }
+
+    .rts-room-search {
+        @include flex-center;
+        justify-content: space-between;
+        gap: 50px;
+
+        @include mq(max-lg) {
+            flex-wrap: wrap;
+            justify-content: start;
+            gap: 30px;
+        }
+
+        @media(max-width:450px){
+            justify-content: center;
+        }
+
+        .rts-room-search-wrapper {
+            @include flex-between;
+            text-align: center;
+            width: 100%;
+
+            @include mq(max-md) {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            @media(max-width: 450px) {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            .room-search-item {
+                width: 100%;
+                border-right: 1px solid #a69d9a;
+
+                @include mq(max-lg) {
+                    &:nth-child(4) {
+                        border-right: none;
+                    }
+                }
+
+                @include mq(max-md) {
+                    &:nth-child(even) {
+                        border-right: none;
+                    }
+                }
+                @include mq(max-sm) {
+                    text-align: start;
+                }
+
+                @media(max-width: 450px) {
+                    &:nth-child(even) {
+                        border-right: 1px solid rgba( #ffffff, $alpha: .6) !important;
+                    }
+                    border: 1px solid rgba( #ffffff, $alpha: .6);
+                    border-radius: 10px;
+                    padding: 10px;
+                }
+
+                label {
+                    color: var(--color-white);
+                    margin-bottom: 7px;
+                }
+
+                span {
+                    display: block;
+                    color: var(--color-white);
+                    margin-bottom: 7px;
+                    @media(max-width: 450px){
+                        margin-bottom: 0;
+                    }
+                }
+
+                input {
+                    border: none;
+                    outline: none;
+                    background: transparent;
+                    max-width: 100%;
+                    text-align: center;
+                    font-size: 14px;
+                    color: var(--color-white);
+                    @include mq(max-sm) {
+                        text-align: start;
+                    }
+
+                    &::placeholder {
+                        color: var(--color-white);
+                    }
+                }
+
+                .user-count {
+                    margin-top: 10px;
+                    @media(max-width: 450px){
+                        margin-top: 5px;
+                    }
+                    .userVal {
+                        width: 40px;
+                        @include mq(max-sm) {
+                            text-align: center;
+                        }
+                    }
+
+                    span {
+                        display: inline-block;
+                        margin: 0 15px;
+                        color: var(--color-white);
+                        font-size: 14px;
+                        font-weight: 600;
+                    }
+
+                    button {
+                        font-size: 12px;
+                        border: none;
+                        background: var(--color-white);
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 50%;
+                        color: var(--color-black);
+                        cursor: pointer;
+                        @media(max-width: 450px){
+                            width: 25px;
+                            height: 25px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .rts-btn {
+            display: inline-block;
+            border: none;
+            outline: none;
+            width: 100%;
+            background: var(--theme-color-2);
+            color: var(--color-white);
+            cursor: pointer;
+        }
+    }
+}
+
+.ui-widget.ui-widget-content{
+    @include mq(max-md){
+        left: 50% !important;
+        transform: translateX(-50%);
+    }
+}

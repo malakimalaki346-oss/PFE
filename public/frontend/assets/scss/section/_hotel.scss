@@ -1,0 +1,145 @@
+/*----------------------------------------*/
+/*    Hotel Menu                          */
+/*----------------------------------------*/
+
+.rts-restaurant-menu {
+  background: var(--theme-color-3);
+
+  .section-title-area {
+    @include mq(max-lg) {
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+  }
+
+  .rts-restaurant-menu-wrapper {
+    .nav-tabs {
+      @include flex-between;
+      border: none;
+      margin: 40px 0;
+
+      @include mq(max-xxl) {
+        flex-wrap: wrap;
+        justify-content: start;
+        gap: 20px;
+      }
+
+      @include mq(max-md) {
+        gap: 10px;
+      }
+
+      .nav-item {
+        .nav-link {
+          font-size: 18px;
+          color: var(--para-color);
+          padding: 10px 24px;
+          background: transparent;
+          border: 1px solid var(--para-color);
+          border-radius: 6px;
+
+          @include mq(max-md) {
+            padding: 10px;
+          }
+
+          &.active {
+            background: var(--theme-color-2);
+            color: var(--color-white);
+            border-color: transparent;
+          }
+        }
+      }
+    }
+  }
+
+  .rts-menu-wrapper {
+    .single-menu-list {
+      @include flex-between;
+
+      @include mq(max-xl) {
+        gap: 20px;
+      }
+
+      @include mq(max-lg) {
+        flex-wrap: wrap;
+      }
+
+      &:not(:last-child) {
+        margin-bottom: 20px;
+        border-bottom: 1px solid #cfcbcb;
+      }
+
+      .single-menu-item {
+        @include flex-center;
+        gap: 50px;
+        margin-bottom: 20px;
+        flex-basis: 45%;
+
+        @include mq(max-xxl) {
+          gap: 20px;
+          flex-basis: 48%;
+        }
+
+        @include mq(max-lg) {
+          flex-basis: 100%;
+        }
+
+        @include mq(max-md) {
+          flex-wrap: wrap;
+        }
+
+        .menu-thumb {
+          @include mq(max-sm) {
+            max-width: 100%;
+            width: 100%;
+          }
+
+          img {
+            border-radius: 6px;
+
+            @include mq(max-sm) {
+              width: 100%;
+            }
+          }
+        }
+
+        .menu-content {
+          @include flex-between;
+          max-width: 500px;
+          width: 100%;
+
+          @include mq(max-lg) {
+            max-width: 100%
+          }
+
+          @include mq(max-sm) {
+            flex-wrap: wrap;
+            gap: 20px;
+          }
+
+          .menu-txt {
+
+            @media(min-width:992px) and (max-width:1200px) {
+              max-width: 85%;
+            }
+
+            .title {
+              @include rts-transition;
+
+              @include mq(max-sm) {
+                font-size: 20px;
+              }
+
+              &:hover {
+                color: var(--theme-color-2);
+              }
+            }
+
+            span {
+              font-size: 18px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
