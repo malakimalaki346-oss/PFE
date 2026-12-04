@@ -119,7 +119,7 @@
 
     <div class="footer">
         <p>Légende : ✓ = Chambre disponible | ✗ = Chambre occupée</p>
-        <p>Riad - Contact : +212 566479830</p>
+        <p>Riad - Contact : +212 566479838</p>
     </div>
 
 </body>

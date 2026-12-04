@@ -43,7 +43,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1 style="color: white; margin: 0;">Riad Dar Zitoun</h1>
+            <h1 style="color: white; margin: 0;">{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }}</h1>
         </div>
         <div class="content">
             <h1>Nous sommes desoles</h1>
@@ -61,9 +61,10 @@
             <p>Cordialement,<br>L'equipe du Riad Dar Zitoun</p>
         </div>
         <div class="footer">
-            <p>Riad Dar Zitoun - Medina, Marrakech, Maroc</p>
-            <p>Tel: +212 566 479 838 | Email: riaddarzitoun@gmail.com
-            </p>
+            <p>{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }} -
+                {{ App\Models\Parametre::get('contact_adresse', 'Medina, Marrakech, Maroc') }}</p>
+            <p>Tel: {{ App\Models\Parametre::get('contact_telephone', '+212 566 479 838') }} | Email:
+                {{ App\Models\Parametre::get('contact_email', 'riaddarzitoun@gmail.com') }}</p>
         </div>
     </div>
 </body>

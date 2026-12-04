@@ -128,49 +128,6 @@
             box-shadow: 0 8px 30px rgba(245, 158, 11, 0.5);
         }
 
-        .btn-register {
-            display: block;
-            width: 100%;
-            text-align: center;
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            color: rgba(245, 158, 11, 0.9);
-            font-size: 0.82rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            font-weight: 500;
-            padding: 11px;
-            border-radius: 60px;
-            transition: all 0.3s;
-            text-decoration: none;
-        }
-
-        .btn-register:hover {
-            background: rgba(245, 158, 11, 0.12);
-            border-color: #f59e0b;
-            color: #f59e0b;
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 20px 0;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        .divider span {
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-        }
-
         .error-box {
             background: rgba(220, 38, 38, 0.15);
             border: 1px solid rgba(220, 38, 38, 0.3);
@@ -318,37 +275,26 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between mb-6">
+                <!-- Only the "Se souvenir de moi" checkbox (removed "Mot de passe oublié") -->
+                <div class="mb-6">
                     <label class="flex items-center gap-2 cursor-pointer">
                         <input type="checkbox" name="remember" class="remember-check rounded">
                         <span style="color: rgba(255,255,255,0.45); font-size: 0.78rem;">Se souvenir de moi</span>
                     </label>
-                    <?php if(Route::has('password.request')): ?>
-                        <a href="<?php echo e(route('password.request')); ?>"
-                            style="color: rgba(245,158,11,0.7); font-size: 0.75rem; text-decoration: none; transition: color 0.2s;"
-                            onmouseover="this.style.color='#f59e0b'"
-                            onmouseout="this.style.color='rgba(245,158,11,0.7)'">
-                            Mot de passe oublié ?
-                        </a>
-                    <?php endif; ?>
                 </div>
 
                 <button type="submit" class="btn-signin mb-4">
                     Se connecter
                 </button>
 
-                <!-- Legal text like the template -->
+                <!-- Legal text -->
                 <p class="legal-text">
                     En vous connectant, vous acceptez nos
                     <a href="#">Conditions d'utilisation</a> et notre
                     <a href="#">Politique de confidentialité</a>.
                 </p>
 
-                <div class="divider"><span>OU</span></div>
-
-                <a href="<?php echo e(route('register')); ?>" class="btn-register">
-                    Créer un compte
-                </a>
+                <!-- Removed the "OU" divider and the "Créer un compte" link -->
 
                 <div class="text-center mt-5">
                     <a href="<?php echo e(route('home')); ?>" class="back-link">

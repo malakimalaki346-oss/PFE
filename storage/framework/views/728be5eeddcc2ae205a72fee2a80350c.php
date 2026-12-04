@@ -22,8 +22,8 @@
                             <div class="flex gap-2 p-4 overflow-x-auto">
                                 <?php $__currentLoopData = $chambre->photos; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $photo): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                     <button
-                                        onclick="document.getElementById('mainImage').src='<?php echo e(Storage::url($photo->chemin)); ?>'"
-                                        class="w-20 h-20 rounded-lg overflow-hidden hover:opacity-80 transition">
+                                        class="thumbnail-btn w-20 h-20 rounded-lg overflow-hidden hover:opacity-80 transition"
+                                        data-image="<?php echo e(Storage::url($photo->chemin)); ?>">
                                         <img src="<?php echo e(Storage::url($photo->chemin)); ?>" alt=""
                                             class="w-full h-full object-cover">
                                     </button>
@@ -442,6 +442,16 @@
             const nextBtn = document.getElementById('nextMonth');
             if (prevBtn) prevBtn.addEventListener('click', moisPrecedent);
             if (nextBtn) nextBtn.addEventListener('click', moisSuivant);
+
+            // Gestion des miniatures pour changer l'image principale
+            document.querySelectorAll('.thumbnail-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const newSrc = this.getAttribute('data-image');
+                    if (newSrc) {
+                        document.getElementById('mainImage').src = newSrc;
+                    }
+                });
+            });
         </script>
     <?php $__env->stopPush(); ?>
 <?php $__env->stopSection(); ?>

@@ -17,7 +17,10 @@
             <ul class="text-sm text-gray-600 space-y-1">
                 <li> Vous recevrez une confirmation sous 24h</li>
                 <li> Le paiement se fera a votre arrivee au riad</li>
-                <li> En cas d'absence de reponse, contactez-nous au +212 566 479 838</li>
+                <li> En cas d'absence de reponse, contactez-nous au
+                    <?php echo e(App\Models\Parametre::get('contact_telephone', '+212 566 479 838')); ?>
+
+                </li>
             </ul>
         </div>
 

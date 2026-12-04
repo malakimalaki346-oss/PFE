@@ -39,16 +39,20 @@ class DisponibilitePdfController extends Controller
             $dateDebut = Carbon::parse($validated['date_debut']);
             $dateFin = Carbon::parse($validated['date_fin']);
             $nbNuits = $dateDebut->diffInDays($dateFin);
-            $nbPersonnes = $validated['nb_personnes'] ?? null;
+            $nbAdultes = $validated['nb_personnes'] ?? null;
+
+            // Pour le calcul du prix, on considère 0 enfant et 0 bébé
+            $nbEnfants = 0;
+            $nbBebes = 0;
 
             $chambres = Chambre::with(['photos', 'tarifs.saison'])->get();
 
             $disponibilites = [];
             foreach ($chambres as $chambre) {
                 $capaciteOk = true;
-                if ($nbPersonnes) {
-                    $capaciteOk = ($nbPersonnes >= $chambre->nb_personnes_min &&
-                        $nbPersonnes <= $chambre->nb_personnes_max);
+                if ($nbAdultes) {
+                    $capaciteOk = ($nbAdultes >= $chambre->nb_personnes_min &&
+                        $nbAdultes <= $chambre->nb_personnes_max);
                 }
 
                 $disponible = $chambre->isDisponible($dateDebut, $dateFin);
@@ -56,7 +60,8 @@ class DisponibilitePdfController extends Controller
                 $tarif = $chambre->getTarifPourDate($dateDebut);
                 $prixTotal = 0;
                 if ($tarif && $disponible) {
-                    $prixTotal = $tarif->calculerMontant($nbNuits, $nbPersonnes ?? $chambre->nb_personnes_min);
+                    // ✅ Correction : passer 4 arguments
+                    $prixTotal = $tarif->calculerMontant($nbNuits, $nbAdultes ?? 2, $nbEnfants, $nbBebes);
                 }
 
                 $disponibilites[] = [
@@ -74,7 +79,7 @@ class DisponibilitePdfController extends Controller
                 'date_debut' => $dateDebut,
                 'date_fin' => $dateFin,
                 'nb_nuits' => $nbNuits,
-                'nb_personnes' => $nbPersonnes,
+                'nb_personnes' => $nbAdultes,
                 'disponibilites' => $disponibilites,
                 'date_generation' => now(),
             ];
@@ -102,16 +107,19 @@ class DisponibilitePdfController extends Controller
         $dateDebut = Carbon::parse($validated['date_debut']);
         $dateFin = Carbon::parse($validated['date_fin']);
         $nbNuits = $dateDebut->diffInDays($dateFin);
-        $nbPersonnes = $validated['nb_personnes'] ?? null;
+        $nbAdultes = $validated['nb_personnes'] ?? null;
+
+        $nbEnfants = 0;
+        $nbBebes = 0;
 
         $chambres = Chambre::with(['photos', 'tarifs.saison'])->get();
 
         $disponibilites = [];
         foreach ($chambres as $chambre) {
             $capaciteOk = true;
-            if ($nbPersonnes) {
-                $capaciteOk = ($nbPersonnes >= $chambre->nb_personnes_min &&
-                    $nbPersonnes <= $chambre->nb_personnes_max);
+            if ($nbAdultes) {
+                $capaciteOk = ($nbAdultes >= $chambre->nb_personnes_min &&
+                    $nbAdultes <= $chambre->nb_personnes_max);
             }
 
             $disponible = $chambre->isDisponible($dateDebut, $dateFin);
@@ -119,7 +127,8 @@ class DisponibilitePdfController extends Controller
             $tarif = $chambre->getTarifPourDate($dateDebut);
             $prixTotal = 0;
             if ($tarif && $disponible) {
-                $prixTotal = $tarif->calculerMontant($nbNuits, $nbPersonnes ?? $chambre->nb_personnes_min);
+                // ✅ Correction : passer 4 arguments
+                $prixTotal = $tarif->calculerMontant($nbNuits, $nbAdultes ?? 2, $nbEnfants, $nbBebes);
             }
 
             $disponibilites[] = [
@@ -137,7 +146,7 @@ class DisponibilitePdfController extends Controller
             'date_debut' => $dateDebut,
             'date_fin' => $dateFin,
             'nb_nuits' => $nbNuits,
-            'nb_personnes' => $nbPersonnes,
+            'nb_personnes' => $nbAdultes,
             'disponibilites' => $disponibilites,
             'date_generation' => now(),
         ];

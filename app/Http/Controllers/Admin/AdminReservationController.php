@@ -97,13 +97,10 @@ class AdminReservationController extends Controller
      */
     public function annuler(Request $request, Reservation $reservation)
     {
-        $validated = $request->validate([
-            'raison' => ['nullable', 'string', 'max:500'],
-        ]);
+
 
         $reservation->update([
             'statut' => Reservation::STATUT_ANNULEE,
-            'notes'  => $reservation->notes . "\n[Admin] Annulee : " . ($validated['raison'] ?? 'Aucune raison.'),
         ]);
 
         // IMPORTANT: Envoyer email uniquement au client (email_client)

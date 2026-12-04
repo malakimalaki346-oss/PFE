@@ -196,8 +196,7 @@
     <button class="btn-print no-print" onclick="window.print()">🖨️ Imprimer / Sauvegarder en PDF</button>
 
     <div class="header">
-        <h1> Riad Dar Zitoun</h1>
-        <h2>Calendrier des disponibilités</h2>
+        <h1>{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }}</h1>
         <p><strong>{{ $mois->translatedFormat('F Y') }}</strong></p>
         <p>Généré le {{ $date_generation->format('d/m/Y à H:i') }}</p>
     </div>
@@ -258,8 +257,10 @@
     </div>
 
     <div class="footer">
-        <p>Riad Dar Zitoun - Médina, Marrakech, Maroc</p>
-        <p> +212 566479830 | riadzitoun@gmail.com</p>
+        <p>{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }} -
+            {{ App\Models\Parametre::get('contact_adresse', 'Médina, Marrakech, Maroc') }}</p>
+        <p>Tel: {{ App\Models\Parametre::get('contact_telephone', '+212 566479838') }} | Email:
+            {{ App\Models\Parametre::get('contact_email', 'riaddarzitoun@gmail.com') }}</p>
         <p>Les disponibilités sont mises à jour en temps réel. Pour réserver, contactez-nous ou utilisez notre site.</p>
         <p>© {{ date('Y') }} Riad Dar Zitoun - Tous droits réservés</p>
     </div>

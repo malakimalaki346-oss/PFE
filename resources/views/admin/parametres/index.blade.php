@@ -91,58 +91,44 @@
                             <p class="text-xs text-gray-500 mt-1">Format: JPG, PNG. Taille max: 2MB</p>
                         </div>
 
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Image a propos</label>
-                            @php $aboutImage = App\Models\Parametre::get('about_image'); @endphp
-                            @if ($aboutImage)
-                                <div class="mb-2">
-                                    <img src="{{ Storage::url($aboutImage) }}" class="h-32 w-full object-cover rounded">
+
+
+                        <!-- Section Social Media -->
+                        <div class="mt-8 pt-4 border-t">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Reseaux sociaux</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Facebook</label>
+                                    <input type="url" name="social_facebook"
+                                        value="{{ App\Models\Parametre::get('social_facebook', '#') }}"
+                                        class="w-full border rounded-lg px-4 py-2" placeholder="https://facebook.com/...">
                                 </div>
-                            @endif
-                            <input type="file" name="images[about_image]" accept="image/*"
-                                class="w-full border rounded-lg px-4 py-2">
-                            <p class="text-xs text-gray-500 mt-1">Format: JPG, PNG. Taille max: 2MB</p>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Instagram</label>
+                                    <input type="url" name="social_instagram"
+                                        value="{{ App\Models\Parametre::get('social_instagram', '#') }}"
+                                        class="w-full border rounded-lg px-4 py-2" placeholder="https://instagram.com/...">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Twitter / X</label>
+                                    <input type="url" name="social_twitter"
+                                        value="{{ App\Models\Parametre::get('social_twitter', '#') }}"
+                                        class="w-full border rounded-lg px-4 py-2" placeholder="https://twitter.com/...">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">LinkedIn</label>
+                                    <input type="url" name="social_linkedin"
+                                        value="{{ App\Models\Parametre::get('social_linkedin', '#') }}"
+                                        class="w-full border rounded-lg px-4 py-2" placeholder="https://linkedin.com/...">
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Section Social Media -->
-            <div class="mt-8 pt-4 border-t">
-                <h2 class="text-xl font-semibold text-gray-800 mb-4">Reseaux sociaux</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Facebook</label>
-                        <input type="url" name="social_facebook"
-                            value="{{ App\Models\Parametre::get('social_facebook', '#') }}"
-                            class="w-full border rounded-lg px-4 py-2" placeholder="https://facebook.com/...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Instagram</label>
-                        <input type="url" name="social_instagram"
-                            value="{{ App\Models\Parametre::get('social_instagram', '#') }}"
-                            class="w-full border rounded-lg px-4 py-2" placeholder="https://instagram.com/...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Twitter / X</label>
-                        <input type="url" name="social_twitter"
-                            value="{{ App\Models\Parametre::get('social_twitter', '#') }}"
-                            class="w-full border rounded-lg px-4 py-2" placeholder="https://twitter.com/...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">LinkedIn</label>
-                        <input type="url" name="social_linkedin"
-                            value="{{ App\Models\Parametre::get('social_linkedin', '#') }}"
-                            class="w-full border rounded-lg px-4 py-2" placeholder="https://linkedin.com/...">
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-8 flex justify-end">
-                <button type="submit" class="bg-amber-700 text-white px-6 py-2 rounded-lg hover:bg-amber-800">
-                    Enregistrer les modifications
-                </button>
-            </div>
+                        <div class="mt-8 flex justify-end">
+                            <button type="submit" class="bg-amber-700 text-white px-6 py-2 rounded-lg hover:bg-amber-800">
+                                Enregistrer les modifications
+                            </button>
+                        </div>
         </form>
     </div>
 @endsection

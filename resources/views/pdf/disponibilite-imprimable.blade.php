@@ -129,7 +129,7 @@
     <button class="btn-print no-print" onclick="window.print()"> Imprimer / Sauvegarder en PDF</button>
 
     <div class="header">
-        <h1> Riad Dar Zitoun</h1>
+        <h1>{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }}</h1>
         <h2>Disponibilité des chambres</h2>
         <p><strong> Du {{ $date_debut->format('d/m/Y') }} au {{ $date_fin->format('d/m/Y') }}</strong></p>
         <p>{{ $nb_nuits }} nuit(s) | @if ($nb_personnes)
@@ -143,11 +143,7 @@
 
     <div class="info-client">
         Ce document vous permet de visualiser les chambres disponibles pour vos dates.
-        @auth
-            Connecté en tant que : <strong>{{ auth()->user()->name }}</strong>
-        @else
-            <a href="{{ route('login') }}" style="color: #b45309;">Connectez-vous</a> pour réserver directement.
-        @endauth
+        Réservez directement en ligne sans créer de compte.
     </div>
 
     @if (count($disponibilites) > 0)
@@ -211,17 +207,10 @@
                         </td>
                         <td>
                             @if ($item['disponible'] && $item['capacite_ok'])
-                                @auth
-                                    <a href="{{ route('reservations.create', $chambre) }}?date_arrivee={{ $date_debut->format('Y-m-d') }}&date_depart={{ $date_fin->format('Y-m-d') }}&nb_personnes={{ $nb_personnes ?? $chambre->nb_personnes_min }}"
-                                        style="background-color: #b45309; color: white; padding: 5px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; display: inline-block;">
-                                        Réserver
-                                    </a>
-                                @else
-                                    <a href="{{ route('login') }}"
-                                        style="background-color: #6c757d; color: white; padding: 5px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; display: inline-block;">
-                                        Connectez-vous
-                                    </a>
-                                @endauth
+                                <a href="{{ route('chambres.show', $chambre) }}?date_arrivee={{ $date_debut->format('Y-m-d') }}&date_depart={{ $date_fin->format('Y-m-d') }}&nb_adultes={{ $nb_personnes ?? $chambre->nb_personnes_min }}&nb_enfants=0&nb_bebes=0"
+                                    style="background-color: #b45309; color: white; padding: 5px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; display: inline-block;">
+                                    Réserver
+                                </a>
                             @else
                                 <span style="color: #999;">Non disponible</span>
                             @endif
@@ -247,8 +236,10 @@
     @endif
 
     <div class="footer">
-        <p>Riad Dar Zitoun - Médina, Marrakech, Maroc</p>
-        <p>📞 +212 566479830 | riadzitoun@gmail.com</p>
+        <p>{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }} -
+            {{ App\Models\Parametre::get('contact_adresse', 'Médina, Marrakech, Maroc') }}</p>
+        <p>Tel: {{ App\Models\Parametre::get('contact_telephone', '+212 566479838') }} | Email:
+            {{ App\Models\Parametre::get('contact_email', 'riaddarzitoun@gmail.com') }}</p>
         <p>Ce document est généré automatiquement. Les disponibilités peuvent changer en temps réel.</p>
         <p>© {{ date('Y') }} Riad Dar Zitoun - Tous droits réservés</p>
     </div>
