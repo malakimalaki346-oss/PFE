@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Verifier la disponibilite')
+@section('title', 'Vérifier la disponibilité')
 
 @section('content')
     <div class="container mx-auto px-4 py-12">
         <div class="max-w-4xl mx-auto">
-            <h1 class="text-3xl font-bold text-center mb-8">Verifier la disponibilite</h1>
+            <h1 class="text-3xl font-bold text-center mb-8">Vérifier la disponibilité</h1>
 
             <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
                 <form action="{{ route('disponibilite.rechercher') }}" method="GET">
@@ -13,14 +13,14 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Date d'arrivee</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date d'arrivée</label>
                             <input type="date" name="date_arrivee" id="date_arrivee"
                                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500"
                                 value="{{ old('date_arrivee', date('Y-m-d')) }}" required>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Date de depart</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date de départ</label>
                             <input type="date" name="date_depart" id="date_depart"
                                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500"
                                 value="{{ old('date_depart', date('Y-m-d', strtotime('+1 day'))) }}" required>
@@ -31,7 +31,7 @@
                             <input type="number" name="adultes" id="adultes" min="1"
                                 value="{{ old('adultes', 2) }}"
                                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500">
-                            <p class="text-xs text-gray-500 mt-1">2 adultes inclus. 150 MAD par adulte supplementaire par
+                            <p class="text-xs text-gray-500 mt-1">2 adultes inclus. 150 MAD par adulte supplémentaire par
                                 nuit</p>
                         </div>
 
@@ -44,7 +44,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Bebes (0-2 ans)</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Bébés (0-2 ans)</label>
                             <input type="number" name="bebes" id="bebes" min="0" value="{{ old('bebes', 0) }}"
                                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500">
                             <p class="text-xs text-gray-500 mt-1">Gratuit</p>

@@ -64,6 +64,6 @@ class AdminParametreController extends Controller
             }
         }
 
-        return redirect()->back()->with('success', 'Parametres mis a jour avec succes !');
+        return redirect()->back()->with('success', 'Paramètres mis à jour avec succès !');
     }
 }

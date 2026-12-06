@@ -22,15 +22,15 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                 </h1>
                 <div class="w-20 h-1 bg-amber-500 mb-6"></div>
                 <p class="text-xl md:text-2xl mb-8 font-light">
-                    {{ Parametre::get('site_slogan', 'Authenticite marocaine au coeur de la medina') }}
+                    {{ Parametre::get('site_slogan', 'Authenticité marocaine au cœur de la médina') }}
                 </p>
                 <div class="flex flex-wrap gap-4">
                     <a href="{{ route('chambres.index') }}" class="btn-primary px-8 py-3 text-white font-semibold">
-                        Decouvrir nos chambres
+                        Découvrir nos chambres
                     </a>
                     <a href="{{ route('disponibilite.formulaire') }}"
                         class="border-2 border-white px-8 py-3 text-white font-semibold hover:bg-white/10 transition">
-                        Verifier disponibilite
+                        Vérifier disponibilité
                     </a>
                 </div>
             </div>
@@ -46,7 +46,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
             </div>
             <div class="max-w-3xl mx-auto text-center" data-aos="fade-up" data-aos-delay="100">
                 <p class="text-gray-600 text-lg leading-relaxed">
-                    {{ Parametre::get('about_text', 'Niche au coeur de la medina de Marrakech, le Riad Dar Zitoun vous invite a decouvrir l authenticite de l hospitalite marocaine.') }}
+                    {{ Parametre::get('about_text', 'Niché au cœur de la médina de Marrakech, le Riad Dar Zitoun vous invite à découvrir l\'authenticité de l\'hospitalité marocaine.') }}
                 </p>
             </div>
         </div>
@@ -62,7 +62,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                 </div>
                 <div data-aos="fade-up" data-aos-delay="100">
                     <div class="text-4xl font-bold text-amber-500 mb-2">{{ $stats['reservations'] }}+</div>
-                    <p class="text-gray-400">Reservations</p>
+                    <p class="text-gray-400">Réservations</p>
                 </div>
                 <div data-aos="fade-up" data-aos-delay="200">
                     <div class="text-4xl font-bold text-amber-500 mb-2">{{ $stats['clients_satisfaits'] }}+</div>
@@ -70,7 +70,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                 </div>
                 <div data-aos="fade-up" data-aos-delay="300">
                     <div class="text-4xl font-bold text-amber-500 mb-2">{{ $stats['annees_experience'] }}</div>
-                    <p class="text-gray-400">Annees d'expertise</p>
+                    <p class="text-gray-400">Années d'expertise</p>
                 </div>
             </div>
         </div>
@@ -82,7 +82,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
             <div class="text-center mb-12" data-aos="fade-up">
                 <h2 class="text-4xl font-bold text-gray-800 mb-2">Nos chambres vedettes</h2>
                 <div class="w-20 h-1 bg-amber-500 mx-auto"></div>
-                <p class="text-gray-600 mt-4">Decouvrez notre selection de chambres d'exception</p>
+                <p class="text-gray-600 mt-4">Découvrez notre sélection de chambres d'exception</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -100,7 +100,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                         @endif
                         <div class="p-6">
                             <h3 class="text-xl font-bold text-gray-800">{{ $chambre->nom }}</h3>
-                            <p class="text-gray-500 text-sm mt-2">Capacite :
+                            <p class="text-gray-500 text-sm mt-2">Capacité :
                                 {{ $chambre->nb_personnes_min }}-{{ $chambre->nb_personnes_max }} personnes</p>
                             <p class="text-gray-600 text-sm mt-2">{{ Str::limit($chambre->description, 80) }}</p>
                             <div class="mt-4 flex justify-between items-center">
@@ -111,7 +111,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                                 </div>
                                 <a href="{{ route('chambres.show', $chambre) }}"
                                     class="text-amber-600 hover:text-amber-700 font-semibold">
-                                    Voir details →
+                                    Voir détails →
                                 </a>
                             </div>
                         </div>
@@ -140,15 +140,15 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                     <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-utensils text-3xl text-amber-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">Petit-dejeuner inclus</h3>
-                    <p class="text-gray-600">Petit-dejeuner traditionnel marocain servi chaque matin</p>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Petit-déjeuner inclus</h3>
+                    <p class="text-gray-600">Petit-déjeuner traditionnel marocain servi chaque matin</p>
                 </div>
                 <div class="p-6" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-spa text-3xl text-amber-600"></i>
                     </div>
                     <h3 class="text-xl font-bold text-gray-800 mb-2">Hammam & Spa</h3>
-                    <p class="text-gray-600">Detendez-vous dans notre hammam traditionnel</p>
+                    <p class="text-gray-600">Détendez-vous dans notre hammam traditionnel</p>
                 </div>
                 <div class="p-6" data-aos="fade-up" data-aos-delay="200">
                     <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -177,7 +177,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                     </div>
-                    <p class="text-gray-600 italic mb-4">"Un sejour magnifique ! Le personnel est aux petits soins et le
+                    <p class="text-gray-600 italic mb-4">"Un séjour magnifique ! Le personnel est aux petits soins et le
                         riad est superbe."</p>
                     <p class="font-bold text-gray-800">— Sophie Martin</p>
                 </div>
@@ -189,7 +189,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                     </div>
-                    <p class="text-gray-600 italic mb-4">"L'authenticite marocaine a son meilleur. Je recommande vivement
+                    <p class="text-gray-600 italic mb-4">"L'authenticité marocaine à son meilleur. Je recommande vivement
                         !"</p>
                     <p class="font-bold text-gray-800">— Ahmed Benali</p>
                 </div>
@@ -201,7 +201,7 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                     </div>
-                    <p class="text-gray-600 italic mb-4">"Une experience inoubliable. La terrasse offre une vue
+                    <p class="text-gray-600 italic mb-4">"Une expérience inoubliable. La terrasse offre une vue
                         exceptionnelle."</p>
                     <p class="font-bold text-gray-800">— Marie Dubois</p>
                 </div>
@@ -212,18 +212,18 @@ $bgImage = $heroImage ? Storage::url($heroImage) : asset('image.jpeg');
     <!-- CTA Section -->
     <section class="py-20 bg-gradient-to-r from-amber-600 to-amber-700">
         <div class="container mx-auto px-4 text-center text-white">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">Pret a vivre l'experience Riad Dar Zitoun ?
+            <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">Prêt à vivre l'expérience Riad Dar Zitoun ?
             </h2>
-            <p class="text-lg mb-8" data-aos="fade-up" data-aos-delay="100">Reservez des maintenant et profitez de nos
+            <p class="text-lg mb-8" data-aos="fade-up" data-aos-delay="100">Réservez dès maintenant et profitez de nos
                 offres exclusives</p>
             <div class="flex flex-wrap gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
                 <a href="{{ route('chambres.index') }}"
                     class="bg-white text-amber-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
-                    Reserver maintenant
+                    Réserver maintenant
                 </a>
                 <a href="{{ route('disponibilite.formulaire') }}"
                     class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition">
-                    Verifier disponibilite
+                    Vérifier disponibilité
                 </a>
             </div>
         </div>

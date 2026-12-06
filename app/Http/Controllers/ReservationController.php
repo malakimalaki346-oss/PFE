@@ -61,7 +61,7 @@ class ReservationController extends Controller
         // Verifier la capacite
         if ($totalPersonnes > $chambre->nb_personnes_max) {
             return back()->withInput()->withErrors([
-                'nb_adultes' => "Capacite maximum: {$chambre->nb_personnes_max} personnes"
+                'nb_adultes' => "Capacité maximum : {$chambre->nb_personnes_max} personnes"
             ]);
         }
 
@@ -111,7 +111,7 @@ class ReservationController extends Controller
         ]);
 
         return redirect()->route('reservation.confirmation')
-            ->with('success', 'Votre demande de reservation a ete envoyee. Vous serez contacte sous 24h.');
+            ->with('success', 'Votre demande de réservation a été envoyée. Vous serez contacté sous 24h.');
     }
 
     /**
@@ -152,7 +152,7 @@ class ReservationController extends Controller
         }
 
         if ($reservation->user_id !== Auth::id()) {
-            abort(403, 'Acces non autorise');
+            abort(403, 'Accès non autorisé');
         }
 
         $reservation->load('chambre.photos');
@@ -170,15 +170,15 @@ class ReservationController extends Controller
         }
 
         if ($reservation->user_id !== Auth::id()) {
-            abort(403, 'Acces non autorise');
+            abort(403, 'Accès non autorisé');
         }
 
         if ($reservation->statut !== 'en_attente') {
-            return back()->withErrors(['Impossible d annuler cette reservation.']);
+            return back()->withErrors(["Impossible d'annuler cette réservation."]);
         }
 
         $reservation->update(['statut' => 'annulee']);
 
-        return back()->with('success', 'Votre reservation a ete annulee.');
+        return back()->with('success', 'Votre réservation a été annulée.');
     }
 }

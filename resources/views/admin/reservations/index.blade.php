@@ -87,7 +87,7 @@
                                     <div class="text-xs text-gray-500">
                                         {{ $reservation->email_client ?? 'Email non renseigné' }}</div>
                                     @if ($reservation->telephone_client)
-                                        <div class="text-xs text-gray-400">Tel: {{ $reservation->telephone_client }}</div>
+                                        <div class="text-xs text-gray-400">Tél : {{ $reservation->telephone_client }}</div>
                                     @endif
                                 @endif
                             </td>
@@ -103,7 +103,7 @@
                                     <br><span class="text-xs">+ {{ $reservation->nb_enfants }} enfant(s)</span>
                                 @endif
                                 @if ($reservation->nb_bebes > 0)
-                                    <br><span class="text-xs text-green-600">+ {{ $reservation->nb_bebes }} bebe(s)
+                                    <br><span class="text-xs text-green-600">+ {{ $reservation->nb_bebes }} bébé(s)
                                         gratuit</span>
                                 @endif
                             </td>
@@ -154,7 +154,7 @@
                                     @if (in_array($reservation->statut, ['en_attente', 'confirmee']))
                                         <form action="{{ route('admin.reservations.annuler', $reservation) }}"
                                             method="POST" class="inline"
-                                            onsubmit="return confirm('Annuler cette reservation ?')">
+                                            onsubmit="return confirm('Annuler cette réservation ?')">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit" class="text-red-600 hover:text-red-800" title="Annuler">
@@ -166,7 +166,7 @@
                                     @if ($reservation->statut === 'confirmee')
                                         <form action="{{ route('admin.reservations.terminer', $reservation) }}"
                                             method="POST" class="inline"
-                                            onsubmit="return confirm('Marquer ce sejour comme termine ?')">
+                                            onsubmit="return confirm('Marquer ce séjour comme terminé ?')">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit" class="text-gray-600 hover:text-gray-800"
@@ -181,7 +181,7 @@
                     @empty
                         <tr>
                             <td colspan="8" class="px-4 py-8 text-center text-gray-500">
-                                Aucune reservation trouvee.
+                                Aucune réservation trouvée.
                             </td>
                         </tr>
                     @endforelse

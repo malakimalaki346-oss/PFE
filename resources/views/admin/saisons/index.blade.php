@@ -45,12 +45,12 @@
                                 Du {{ \Carbon\Carbon::parse($saison->date_debut)->format('d/m/Y') }}
                                 au {{ \Carbon\Carbon::parse($saison->date_fin)->format('d/m/Y') }}
                             </p>
-                            <p class="text-xs text-gray-500 mt-1">{{ $saison->tarifs_count }} tarif(s) associe(s)</p>
+                            <p class="text-xs text-gray-500 mt-1">{{ $saison->tarifs_count }} tarif(s) associé(s)</p>
                         </div>
                         <div class="flex space-x-2">
                             <button
                                 onclick="editSaison({{ $saison->id }}, '{{ $saison->nom }}', '{{ $saison->date_debut }}', '{{ $saison->date_fin }}')"
-                                class="text-blue-600 hover:text-blue-800">Editer</button>
+                                class="text-blue-600 hover:text-blue-800">Éditer</button>
                             <form action="{{ route('admin.saisons.destroy', $saison) }}" method="POST"
                                 onsubmit="return confirm('Supprimer cette saison ?')" class="inline">
                                 @csrf @method('DELETE')

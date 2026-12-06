@@ -68,7 +68,7 @@ class AdminReservationController extends Controller
     public function confirmer(Reservation $reservation)
     {
         if ($reservation->statut !== Reservation::STATUT_EN_ATTENTE) {
-            return back()->withErrors(['Cette reservation ne peut pas etre confirmee.']);
+            return back()->withErrors(['Cette réservation ne peut pas être confirmée.']);
         }
 
         $reservation->update(['statut' => Reservation::STATUT_CONFIRMEE]);
@@ -88,7 +88,7 @@ class AdminReservationController extends Controller
             Log::warning('Pas d\'email client pour la réservation #' . $reservation->id);
         }
 
-        return back()->with('success', "Reservation #{$reservation->id} confirmee et email envoye au client !");
+        return back()->with('success', "Réservation #{$reservation->id} confirmée et email envoyé au client !");
     }
 
     /**
@@ -117,7 +117,7 @@ class AdminReservationController extends Controller
             Log::warning('Pas d\'email client pour la réservation #' . $reservation->id);
         }
 
-        return back()->with('success', "Reservation #{$reservation->id} annulee et email envoye au client !");
+        return back()->with('success', "Réservation #{$reservation->id} annulée et email envoyé au client !");
     }
 
     /**
@@ -127,6 +127,6 @@ class AdminReservationController extends Controller
     public function terminer(Reservation $reservation)
     {
         $reservation->update(['statut' => Reservation::STATUT_TERMINEE]);
-        return back()->with('success', "Reservation #{$reservation->id} marquee comme terminee.");
+        return back()->with('success', "Réservation #{$reservation->id} marquée comme terminée.");
     }
 }

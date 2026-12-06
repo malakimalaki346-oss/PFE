@@ -42,12 +42,12 @@
                 <a href="{{ route('admin.reservations.index') }}"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-amber-800">
                     <span class="text-lg">RE</span>
-                    <span x-show="sidebarOpen" class="text-sm">Reservations</span>
+                    <span x-show="sidebarOpen" class="text-sm">Réservations</span>
                 </a>
                 <a href="{{ route('admin.parametres.index') }}"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-amber-800">
                     <span class="text-lg">PA</span>
-                    <span x-show="sidebarOpen" class="text-sm">Parametres</span>
+                    <span x-show="sidebarOpen" class="text-sm">Paramètres</span>
                 </a>
             </nav>
             <div class="px-2 pb-4">
@@ -72,7 +72,7 @@
                     <span class="text-sm text-gray-600">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button class="text-red-500 text-sm hover:text-red-700">Deconnexion</button>
+                        <button class="text-red-500 text-sm hover:text-red-700">Déconnexion</button>
                     </form>
                 </div>
             </header>

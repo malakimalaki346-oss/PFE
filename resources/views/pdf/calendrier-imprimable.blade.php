@@ -259,7 +259,7 @@
     <div class="footer">
         <p>{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }} -
             {{ App\Models\Parametre::get('contact_adresse', 'Médina, Marrakech, Maroc') }}</p>
-        <p>Tel: {{ App\Models\Parametre::get('contact_telephone', '+212 566479838') }} | Email:
+        <p>Tél : {{ App\Models\Parametre::get('contact_telephone', '+212 566479838') }} | Email:
             {{ App\Models\Parametre::get('contact_email', 'riaddarzitoun@gmail.com') }}</p>
         <p>Les disponibilités sont mises à jour en temps réel. Pour réserver, contactez-nous ou utilisez notre site.</p>
         <p>© {{ date('Y') }} Riad Dar Zitoun - Tous droits réservés</p>

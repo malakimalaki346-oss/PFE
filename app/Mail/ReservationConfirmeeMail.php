@@ -23,7 +23,7 @@ class ReservationConfirmeeMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Votre reservation est confirmee - Riad Dar Zitoun',
+            subject: 'Votre réservation est confirmée - Riad Dar Zitoun',
         );
     }
 

@@ -39,7 +39,7 @@ class SaisonTarifSeeder extends Seeder
                 'date_fin' => Carbon::create(2026, 12, 20),
             ],
             [
-                'nom' => 'Vacances de Noel',
+                'nom' => 'Vacances de Noël',
                 'date_debut' => Carbon::create(2026, 12, 21),
                 'date_fin' => Carbon::create(2026, 12, 31),
             ],

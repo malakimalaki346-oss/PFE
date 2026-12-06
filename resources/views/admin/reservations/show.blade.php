@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Details de la reservation #' . $reservation->id)
+@section('title', 'Détails de la réservation #' . $reservation->id)
 
 @section('content')
     <div class="bg-white rounded-xl shadow p-6 max-w-3xl mx-auto">
         <div class="flex justify-between items-center mb-6">
-            <h1 class="text-2xl font-bold text-amber-900">Reservation #{{ $reservation->id }}</h1>
+            <h1 class="text-2xl font-bold text-amber-900">Réservation #{{ $reservation->id }}</h1>
             <a href="{{ route('admin.reservations.index') }}" class="text-gray-600 hover:text-gray-800">
                 ← Retour à la liste
             </a>
@@ -50,13 +50,13 @@
                     </div>
                     @if ($reservation->user->telephone)
                         <div>
-                            <p class="text-xs text-gray-500">Telephone</p>
+                            <p class="text-xs text-gray-500">Téléphone</p>
                             <p class="font-medium">{{ $reservation->user->telephone }}</p>
                         </div>
                     @endif
                     @if ($reservation->user->nationalite)
                         <div>
-                            <p class="text-xs text-gray-500">Nationalite</p>
+                            <p class="text-xs text-gray-500">Nationalité</p>
                             <p class="font-medium">{{ $reservation->user->nationalite }}</p>
                         </div>
                     @endif
@@ -71,7 +71,7 @@
                     </div>
                     @if ($reservation->telephone_client)
                         <div>
-                            <p class="text-xs text-gray-500">Telephone</p>
+                            <p class="text-xs text-gray-500">Téléphone</p>
                             <p class="font-medium">{{ $reservation->telephone_client }}</p>
                         </div>
                     @endif
@@ -88,7 +88,7 @@
                     <p class="font-medium">{{ $reservation->chambre->nom }}</p>
                 </div>
                 <div>
-                    <p class="text-xs text-gray-500">Capacite</p>
+                    <p class="text-xs text-gray-500">Capacité</p>
                     <p class="font-medium">
                         {{ $reservation->chambre->nb_personnes_min }}-{{ $reservation->chambre->nb_personnes_max }}
                         personnes
@@ -97,20 +97,20 @@
             </div>
         </div>
 
-        {{-- Details du sejour --}}
+        {{-- Détails du séjour --}}
         <div class="bg-gray-50 rounded-lg p-4 mb-6">
-            <h2 class="font-semibold text-gray-700 mb-3">Details du sejour</h2>
+            <h2 class="font-semibold text-gray-700 mb-3">Détails du séjour</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
-                    <p class="text-xs text-gray-500">Arrivee</p>
+                    <p class="text-xs text-gray-500">Arrivée</p>
                     <p class="font-medium">{{ $reservation->date_arrivee->format('d/m/Y') }}</p>
                 </div>
                 <div>
-                    <p class="text-xs text-gray-500">Depart</p>
+                    <p class="text-xs text-gray-500">Départ</p>
                     <p class="font-medium">{{ $reservation->date_depart->format('d/m/Y') }}</p>
                 </div>
                 <div>
-                    <p class="text-xs text-gray-500">Duree</p>
+                    <p class="text-xs text-gray-500">Durée</p>
                     <p class="font-medium">{{ $reservation->nb_nuits }} nuit(s)</p>
                 </div>
                 <div>
@@ -121,7 +121,7 @@
                             + {{ $reservation->nb_enfants }} enfant(s)
                         @endif
                         @if ($reservation->nb_bebes > 0)
-                            + {{ $reservation->nb_bebes }} bebe(s) gratuit
+                            + {{ $reservation->nb_bebes }} bébé(s) gratuit
                         @endif
                     </p>
                 </div>
@@ -154,14 +154,14 @@
                     @method('PATCH')
                     <button type="submit"
                         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
-                        Confirmer la reservation
+                        Confirmer la réservation
                     </button>
                 </form>
             @endif
 
             @if (in_array($reservation->statut, ['en_attente', 'confirmee']))
                 <form action="{{ route('admin.reservations.annuler', $reservation) }}" method="POST"
-                    onsubmit="return confirm('Annuler cette reservation ?')">
+                    onsubmit="return confirm('Annuler cette réservation ?')">
                     @csrf
                     @method('PATCH')
                     <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition">
@@ -172,7 +172,7 @@
 
             @if ($reservation->statut === 'confirmee')
                 <form action="{{ route('admin.reservations.terminer', $reservation) }}" method="POST"
-                    onsubmit="return confirm('Marquer ce sejour comme termine ?')">
+                    onsubmit="return confirm('Marquer ce séjour comme terminé ?')">
                     @csrf
                     @method('PATCH')
                     <button type="submit" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition">

@@ -45,7 +45,7 @@
                     <div class="flex items-center gap-4 mt-2">
                         <span class="flex items-center gap-1 text-gray-600">
                             <i class="fas fa-users text-amber-500"></i>
-                            Capacite: {{ $chambre->nb_personnes_max }} personnes
+                            Capacité : {{ $chambre->nb_personnes_max }} personnes
                         </span>
                     </div>
                     <div class="mt-6">
@@ -58,7 +58,7 @@
             <!-- Right Column - Booking Form -->
             <div class="lg:col-span-1">
                 <div class="bg-white rounded-xl shadow-lg p-6 sticky top-24">
-                    <h2 class="text-xl font-bold text-gray-800 mb-4">Demander une reservation</h2>
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Demander une réservation</h2>
 
                     <!-- Affichage des erreurs -->
                     @if ($errors->any())
@@ -72,17 +72,17 @@
                     @endif
 
                     <div class="bg-amber-50 rounded-lg p-4 mb-4">
-                        <p class="text-sm text-gray-600" id="periode_label">Tarif pour cette periode</p>
+                        <p class="text-sm text-gray-600" id="periode_label">Tarif pour cette période</p>
                         <p class="text-3xl font-bold text-amber-600" id="prixBaseParNuit">
                             {{ number_format($tarifActuel->prix_nuit ?? 800, 0, ',', ' ') }} MAD
                         </p>
                         <p class="text-sm text-gray-500">par nuit</p>
                         <p class="text-sm text-gray-500 mt-1" id="supplementAdulteInfo">
-                            + {{ number_format($tarifActuel->prix_personne ?? 150, 0) }} MAD par adulte supplementaire par
+                            + {{ number_format($tarifActuel->prix_personne ?? 150, 0) }} MAD par adulte supplémentaire par
                             nuit
                         </p>
-                        <p class="text-sm text-green-600">Bebes (0-2 ans) gratuits</p>
-                        <p class="text-xs text-blue-600 mt-2">Paiement a l'arrivee</p>
+                        <p class="text-sm text-green-600">Bébés (0-2 ans) gratuits</p>
+                        <p class="text-xs text-blue-600 mt-2">Paiement à l'arrivée</p>
                     </div>
 
                     <!-- Formulaire POST -->
@@ -92,7 +92,7 @@
                         <input type="hidden" name="prix_total" id="prix_total_hidden" value="{{ $prixTotal }}">
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Date d'arrivee</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Date d'arrivée</label>
                             <input type="date" name="date_arrivee" id="date_arrivee"
                                 value="{{ old('date_arrivee', $dateArrivee) }}" min="{{ today()->format('Y-m-d') }}"
                                 class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -100,7 +100,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Date de depart</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Date de départ</label>
                             <input type="date" name="date_depart" id="date_depart"
                                 value="{{ old('date_depart', $dateDepart) }}"
                                 class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -110,7 +110,7 @@
                         <!-- Calendrier des disponibilites -->
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Calendrier des
-                                disponibilites</label>
+                                disponibilités</label>
                             <div class="bg-white rounded-lg shadow p-4 mb-2">
                                 <div class="flex justify-between items-center mb-4">
                                     <button type="button" id="prevMonth" class="text-amber-600 hover:text-amber-700">
@@ -160,7 +160,7 @@
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">
-                                Bebes (0-2 ans) - Gratuit
+                                Bébés (0-2 ans) - Gratuit
                             </label>
                             <input type="number" name="nb_bebes" id="nb_bebes"
                                 value="{{ old('nb_bebes', $nbBebes) }}" min="0" max="3"
@@ -169,7 +169,7 @@
 
                         <div class="bg-amber-50 rounded-lg p-3">
                             <div class="flex justify-between items-center">
-                                <span class="font-semibold">Total estime :</span>
+                                <span class="font-semibold">Total estimé :</span>
                                 <span class="text-2xl font-bold text-amber-600" id="prix_total_affichage">
                                     {{ number_format($prixTotal, 0, ',', ' ') }} MAD
                                 </span>
@@ -181,7 +181,7 @@
 
                         <!-- Coordonnees du client -->
                         <div class="border-t border-gray-200 pt-4 mt-2">
-                            <h3 class="font-semibold text-gray-700 mb-3">Vos coordonnees</h3>
+                            <h3 class="font-semibold text-gray-700 mb-3">Vos coordonnées</h3>
 
                             <div class="space-y-3">
                                 <div>
@@ -189,7 +189,7 @@
                                             class="text-red-500">*</span></label>
                                     <input type="text" name="nom_client" value="{{ old('nom_client') }}" required
                                         class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
-                                        placeholder="Votre nom et prenom">
+                                        placeholder="Votre nom et prénom">
                                 </div>
 
                                 <div>
@@ -201,7 +201,7 @@
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-1">Telephone</label>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
                                     <input type="tel" name="telephone_client" value="{{ old('telephone_client') }}"
                                         class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
                                         placeholder="+212 6XX XXX XXX">
@@ -212,13 +212,13 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Notes (optionnel)</label>
                             <textarea name="notes" rows="2" class="w-full border rounded-lg px-4 py-2"
-                                placeholder="Precisions sur les enfants, heure d'arrivee...">{{ old('notes') }}</textarea>
+                                placeholder="Précisions sur les enfants, heure d'arrivée...">{{ old('notes') }}</textarea>
                         </div>
 
                         <button type="submit" id="submitBtn"
                             class="btn-primary w-full py-3 text-white font-semibold flex items-center justify-center gap-2">
                             <i class="fas fa-calendar-check"></i>
-                            Demander la reservation
+                            Demander la réservation
                         </button>
                     </form>
 
@@ -226,10 +226,10 @@
                         <h3 class="font-semibold text-gray-700 mb-2">Informations importantes</h3>
                         <ul class="text-sm text-gray-600 space-y-2">
                             <li><i class="fas fa-clock text-green-500 w-5"></i> Confirmation sous 24h</li>
-                            <li><i class="fas fa-credit-card text-green-500 w-5"></i> Paiement a l'arrivee</li>
+                            <li><i class="fas fa-credit-card text-green-500 w-5"></i> Paiement à l'arrivée</li>
                             <li><i class="fas fa-ban text-green-500 w-5"></i> Annulation gratuite (48h avant)</li>
-                            <li><i class="fas fa-baby text-green-500 w-5"></i> Bebes gratuits</li>
-                            <li><i class="fas fa-child text-green-500 w-5"></i> Supplement enfants 100 MAD/nuit</li>
+                            <li><i class="fas fa-baby text-green-500 w-5"></i> Bébés gratuits</li>
+                            <li><i class="fas fa-child text-green-500 w-5"></i> Supplément enfants 100 MAD/nuit</li>
                         </ul>
                     </div>
                 </div>
@@ -323,7 +323,7 @@
 
                 if (prixBaseParNuitSpan) prixBaseParNuitSpan.textContent = formaterPrix(tarif.prix_nuit);
                 if (supplementAdulteInfo) supplementAdulteInfo.innerHTML = '+ ' + formaterPrix(tarif.prix_personne) +
-                    ' par adulte supplementaire par nuit';
+                    ' par adulte supplémentaire par nuit';
                 if (periodeLabel) periodeLabel.textContent = 'Tarif ' + saisonNom;
                 if (nbNuitsSpan) nbNuitsSpan.textContent = nbNuits;
 
@@ -343,7 +343,7 @@
                 let details = [adultes + ' adulte(s)'];
                 if (adultesSupp > 0) details.push(adultesSupp + ' supp. ' + formaterPrix(tarif.prix_personne) + '/nuit');
                 if (enfants > 0) details.push(enfants + ' enfant(s) x ' + formaterPrix(tarif.prix_enfant) + '/nuit');
-                if (bebes > 0) details.push(bebes + ' bebe(s) gratuit');
+                if (bebes > 0) details.push(bebes + ' bébé(s) gratuit');
                 if (detailsPrix) detailsPrix.textContent = details.join(' | ');
             }
 
@@ -361,8 +361,8 @@
 
             // Generer le calendrier
             function genererCalendrier() {
-                const moisNoms = ['Janvier', 'Fevrier', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Aout', 'Septembre',
-                    'Octobre', 'Novembre', 'Decembre'
+                const moisNoms = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre',
+                    'Octobre', 'Novembre', 'Décembre'
                 ];
 
                 const monthDisplay = document.getElementById('currentMonth');

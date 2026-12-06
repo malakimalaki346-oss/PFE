@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Reservation annulee</title>
+    <title>Réservation annulée</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -46,24 +46,24 @@
             <h1 style="color: white; margin: 0;">{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }}</h1>
         </div>
         <div class="content">
-            <h1>Nous sommes desoles</h1>
+            <h1>Nous sommes désolés</h1>
             <p>Bonjour {{ $reservation->nom_client ?? $reservation->user->name }},</p>
 
-            <p>Votre reservation pour la chambre <strong>{{ $reservation->chambre->nom }}</strong> a ete <strong
-                    style="color: red;">ANNULEE</strong>.</p>
+            <p>Votre réservation pour la chambre <strong>{{ $reservation->chambre->nom }}</strong> a été <strong
+                    style="color: red;">ANNULÉE</strong>.</p>
 
             @if ($reservation->notes)
                 <p>Raison : {{ $reservation->notes }}</p>
             @endif
 
-            <p>Si vous avez des questions, n'hesitez pas a nous contacter.</p>
+            <p>Si vous avez des questions, n'hésitez pas à nous contacter.</p>
 
-            <p>Cordialement,<br>L'equipe du Riad Dar Zitoun</p>
+            <p>Cordialement,<br>L'équipe du Riad Dar Zitoun</p>
         </div>
         <div class="footer">
             <p>{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }} -
-                {{ App\Models\Parametre::get('contact_adresse', 'Medina, Marrakech, Maroc') }}</p>
-            <p>Tel: {{ App\Models\Parametre::get('contact_telephone', '+212 566 479 838') }} | Email:
+                {{ App\Models\Parametre::get('contact_adresse', 'Médina, Marrakech, Maroc') }}</p>
+            <p>Tél : {{ App\Models\Parametre::get('contact_telephone', '+212 566 479 838') }} | Email:
                 {{ App\Models\Parametre::get('contact_email', 'riaddarzitoun@gmail.com') }}</p>
         </div>
     </div>

@@ -200,11 +200,11 @@
                     let supplementHtml = '';
                     if (result.supplementAdulteTotal > 0) {
                         supplementHtml += '<p class="text-xs text-gray-500 mt-1">+ ' + result
-                            .supplementAdulteTotal + ' MAD (supplement adultes)</p>';
+                            .supplementAdulteTotal + ' MAD (supplément adultes)</p>';
                     }
                     if (result.supplementEnfantTotal > 0) {
                         supplementHtml += '<p class="text-xs text-gray-500">+ ' + result.supplementEnfantTotal +
-                            ' MAD (supplement enfants)</p>';
+                            ' MAD (supplément enfants)</p>';
                     }
 
                     prixResult.innerHTML = `
@@ -226,7 +226,7 @@
                 } else {
                     prixResult.innerHTML = `
                     <div class="bg-red-50 border border-red-200 rounded-lg p-4 mt-4">
-                        <p class="text-center text-red-600">La date de depart doit etre apres la date d'arrivee</p>
+                        <p class="text-center text-red-600">La date de départ doit être après la date d'arrivée</p>
                     </div>
                 `;
                 }
@@ -274,7 +274,7 @@
                             <a href="{{ route('chambres.index') }}"
                                 class="text-gray-600 hover:text-amber-500 transition font-medium">Chambres</a>
                             <a href="{{ route('disponibilite.formulaire') }}"
-                                class="text-gray-600 hover:text-amber-500 transition font-medium">Disponibilites</a>
+                                class="text-gray-600 hover:text-amber-500 transition font-medium">Disponibilités</a>
                         @endif
                     @else
                         <a href="{{ route('home') }}"
@@ -282,7 +282,7 @@
                         <a href="{{ route('chambres.index') }}"
                             class="text-gray-600 hover:text-amber-500 transition font-medium">Chambres</a>
                         <a href="{{ route('disponibilite.formulaire') }}"
-                            class="text-gray-600 hover:text-amber-500 transition font-medium">Disponibilites</a>
+                            class="text-gray-600 hover:text-amber-500 transition font-medium">Disponibilités</a>
                     @endauth
 
                     @auth
@@ -290,7 +290,7 @@
                             <a href="{{ route('admin.dashboard') }}" class="text-amber-600 font-semibold">Admin</a>
                         @else
                             <a href="{{ route('reservations.mes-reservations') }}"
-                                class="text-gray-600 hover:text-amber-500 transition font-medium">Mes reservations</a>
+                                class="text-gray-600 hover:text-amber-500 transition font-medium">Mes réservations</a>
                         @endif
 
                         <!-- MENU UTILISATEUR MODIFIE - UNIQUEMENT DECONNEXION -->
@@ -322,7 +322,7 @@
                                         @csrf
                                         <button type="submit"
                                             class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition">
-                                            <i class="fas fa-sign-out-alt w-5 mr-2"></i> Deconnexion
+                                            <i class="fas fa-sign-out-alt w-5 mr-2"></i> Déconnexion
                                         </button>
                                     </form>
                                 </div>
@@ -345,12 +345,12 @@
                         <a href="{{ route('home') }}" class="block text-gray-600 py-2">Accueil</a>
                         <a href="{{ route('chambres.index') }}" class="block text-gray-600 py-2">Chambres</a>
                         <a href="{{ route('disponibilite.formulaire') }}"
-                            class="block text-gray-600 py-2">Disponibilites</a>
+                            class="block text-gray-600 py-2">Disponibilités</a>
                     @endif
                 @else
                     <a href="{{ route('home') }}" class="block text-gray-600 py-2">Accueil</a>
                     <a href="{{ route('chambres.index') }}" class="block text-gray-600 py-2">Chambres</a>
-                    <a href="{{ route('disponibilite.formulaire') }}" class="block text-gray-600 py-2">Disponibilites</a>
+                    <a href="{{ route('disponibilite.formulaire') }}" class="block text-gray-600 py-2">Disponibilités</a>
                 @endauth
 
                 @auth
@@ -358,11 +358,11 @@
                         <a href="{{ route('admin.dashboard') }}" class="block text-amber-600 py-2">Admin</a>
                     @else
                         <a href="{{ route('reservations.mes-reservations') }}" class="block text-gray-600 py-2">Mes
-                            reservations</a>
+                            réservations</a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button class="block text-red-600 py-2">Deconnexion</button>
+                        <button class="block text-red-600 py-2">Déconnexion</button>
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="block text-gray-600 py-2">Connexion</a>
@@ -416,7 +416,7 @@
                     <h3 class="text-xl font-bold text-white mb-4">
                         {{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }}</h3>
                     <p class="text-sm leading-relaxed">
-                        {{ App\Models\Parametre::get('site_description', 'Une experience marocaine authentique au coeur de la medina de Marrakech.') }}
+                        {{ App\Models\Parametre::get('site_description', 'Une expérience marocaine authentique au cœur de la médina de Marrakech.') }}
                     </p>
                     <div class="flex gap-4 mt-4">
                         @if ($fb = App\Models\Parametre::get('social_facebook'))
@@ -439,7 +439,7 @@
                         <li><a href="{{ route('chambres.index') }}" class="hover:text-amber-400 transition">Nos
                                 chambres</a></li>
                         <li><a href="{{ route('disponibilite.formulaire') }}"
-                                class="hover:text-amber-400 transition">Verifier disponibilite</a></li>
+                                class="hover:text-amber-400 transition">Vérifier disponibilité</a></li>
                     </ul>
                 </div>
                 <div>
@@ -450,13 +450,13 @@
                         <li><i class="fas fa-envelope w-5"></i>
                             {{ App\Models\Parametre::get('contact_email', 'contact@riadzitoun.com') }}</li>
                         <li><i class="fas fa-map-marker-alt w-5"></i>
-                            {{ App\Models\Parametre::get('contact_adresse', 'Medina, Marrakech, Maroc') }}</li>
+                            {{ App\Models\Parametre::get('contact_adresse', 'Médina, Marrakech, Maroc') }}</li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="font-semibold text-white mb-3">Horaires</h4>
                     <ul class="space-y-2 text-sm">
-                        <li>Reception : 24h/24</li>
+                        <li>Réception : 24h/24</li>
                         <li>Check-in : 14h00</li>
                         <li>Check-out : 12h00</li>
                     </ul>
@@ -464,7 +464,7 @@
             </div>
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
                 <p>&copy; {{ date('Y') }} {{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }}. Tous
-                    droits reserves.</p>
+                    droits réservés.</p>
             </div>
         </div>
     </footer>

@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Reservation confirmee</title>
+    <title>Réservation confirmée</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -53,39 +53,39 @@
             <h1 style="color: white; margin: 0;">{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }}</h1>
         </div>
         <div class="content">
-            <h1>Felicitation !</h1>
+            <h1>Félicitations !</h1>
             <p>Bonjour {{ $reservation->nom_client ?? $reservation->user->name }},</p>
 
-            <p>Votre reservation pour la chambre <strong>{{ $reservation->chambre->nom }}</strong> a ete <strong
-                    style="color: green;">CONFIRMEE</strong>.</p>
+            <p>Votre réservation pour la chambre <strong>{{ $reservation->chambre->nom }}</strong> a été <strong
+                    style="color: green;">CONFIRMÉE</strong>.</p>
 
             <div class="details">
-                <h3>Details de votre sejour :</h3>
+                <h3>Détails de votre séjour :</h3>
                 <ul>
-                    <li>Arrivee : {{ $reservation->date_arrivee->format('d/m/Y') }}</li>
-                    <li>Depart : {{ $reservation->date_depart->format('d/m/Y') }}</li>
+                    <li>Arrivée : {{ $reservation->date_arrivee->format('d/m/Y') }}</li>
+                    <li>Départ : {{ $reservation->date_depart->format('d/m/Y') }}</li>
                     <li>Nombre de nuits : {{ $reservation->nb_nuits }}</li>
                     <li>Adultes : {{ $reservation->nb_personnes }}</li>
                     @if ($reservation->nb_enfants > 0)
                         <li>Enfants : {{ $reservation->nb_enfants }}</li>
                     @endif
                     @if ($reservation->nb_bebes > 0)
-                        <li>Bebes : {{ $reservation->nb_bebes }} (gratuit)</li>
+                        <li>Bébés : {{ $reservation->nb_bebes }} (gratuit)</li>
                     @endif
                     <li>Montant total : {{ number_format($reservation->montant_total, 0, ',', ' ') }} MAD</li>
                 </ul>
             </div>
 
-            <p>Le paiement se fera a votre arrivee au riad.</p>
+            <p>Le paiement se fera à votre arrivée au riad.</p>
 
-            <p>Nous avons hate de vous accueillir !</p>
+            <p>Nous avons hâte de vous accueillir !</p>
 
-            <p>Cordialement,<br>L'equipe du Riad Dar Zitoun</p>
+            <p>Cordialement,<br>L'équipe du Riad Dar Zitoun</p>
         </div>
         <div class="footer">
             <p>{{ App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun') }} -
-                {{ App\Models\Parametre::get('contact_adresse', 'Medina, Marrakech, Maroc') }}</p>
-            <p>Tel: {{ App\Models\Parametre::get('contact_telephone', '+212 566 479 838') }} | Email:
+                {{ App\Models\Parametre::get('contact_adresse', 'Médina, Marrakech, Maroc') }}</p>
+            <p>Tél : {{ App\Models\Parametre::get('contact_telephone', '+212 566 479 838') }} | Email:
                 {{ App\Models\Parametre::get('contact_email', 'riaddarzitoun@gmail.com') }}</p>
         </div>
     </div>

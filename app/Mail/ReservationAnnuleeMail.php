@@ -23,7 +23,7 @@ class ReservationAnnuleeMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Votre reservation a ete annulee - Riad Dar Zitoun',
+            subject: 'Votre réservation a été annulée - Riad Dar Zitoun',
         );
     }
 

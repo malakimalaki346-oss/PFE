@@ -19,7 +19,7 @@
             <div class="bg-white rounded-xl shadow-lg p-5 border-l-4 border-green-500">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-gray-500 text-sm">Reservations confirmees</p>
+                        <p class="text-gray-500 text-sm">Réservations confirmées</p>
                         <p class="text-3xl font-bold text-gray-800">
                             {{ \App\Models\Reservation::where('statut', 'confirmee')->count() }}</p>
                     </div>
@@ -62,29 +62,29 @@
                     <a href="{{ route('admin.tarifs.index') }}"
                         class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg hover:bg-amber-100 transition">
                         <i class="fas fa-tag text-amber-600"></i>
-                        <span>Gerer les tarifs</span>
+                        <span>Gérer les tarifs</span>
                     </a>
                     <a href="{{ route('admin.saisons.index') }}"
                         class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg hover:bg-amber-100 transition">
                         <i class="fas fa-calendar-alt text-amber-600"></i>
-                        <span>Gerer les saisons</span>
+                        <span>Gérer les saisons</span>
                     </a>
                     <a href="{{ route('admin.reservations.index') }}"
                         class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg hover:bg-amber-100 transition">
                         <i class="fas fa-bookmark text-amber-600"></i>
-                        <span>Gerer les reservations</span>
+                        <span>Gérer les réservations</span>
                     </a>
                     <a href="{{ route('admin.parametres.index') }}"
                         class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg hover:bg-amber-100 transition">
                         <i class="fas fa-sliders-h text-amber-600"></i>
-                        <span>Parametres du site</span>
+                        <span>Paramètres du site</span>
                     </a>
                 </div>
             </div>
 
             <!-- Dernieres reservations -->
             <div class="bg-white rounded-xl shadow-lg p-6">
-                <h2 class="text-xl font-semibold text-gray-800 mb-4">Dernieres reservations</h2>
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Dernières réservations</h2>
                 @foreach (\App\Models\Reservation::with('user', 'chambre')->latest()->limit(5)->get() as $reservation)
                     <div class="border-b py-3">
                         <div class="flex justify-between items-center">

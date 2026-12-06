@@ -9,7 +9,7 @@
         <div class="relative container mx-auto px-4 h-full flex items-center">
             <div>
                 <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">Nos chambres</h1>
-                <p class="text-white/80 text-lg">Decouvrez notre selection de chambres d'exception</p>
+                <p class="text-white/80 text-lg">Découvrez notre sélection de chambres d'exception</p>
             </div>
         </div>
     </section>
@@ -28,13 +28,13 @@
         <div class="container mx-auto px-4">
             <form method="GET" action="{{ route('chambres.index') }}" class="grid grid-cols-1 md:grid-cols-5 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Arrivee</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Arrivée</label>
                     <input type="date" name="date_arrivee" value="{{ request('date_arrivee') }}"
                         class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
                         min="{{ today()->format('Y-m-d') }}">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Depart</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Départ</label>
                     <input type="date" name="date_depart" value="{{ request('date_depart') }}"
                         class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
@@ -50,7 +50,7 @@
                     <p class="text-xs text-gray-400 mt-1">Suppl. 100 MAD/enfant/nuit</p>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Bebes (0-2 ans)</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Bébés (0-2 ans)</label>
                     <input type="number" name="nb_bebes" value="{{ request('nb_bebes', 0) }}" min="0"
                         class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
                     <p class="text-xs text-green-500 mt-1">Gratuit</p>
@@ -70,7 +70,7 @@
             <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
                 <p class="text-blue-700">
                     <i class="fas fa-info-circle mr-2"></i>
-                    Resultats pour votre recherche :
+                    Résultats pour votre recherche :
                     @if (request('date_arrivee') && request('date_depart'))
                         Du {{ \Carbon\Carbon::parse(request('date_arrivee'))->format('d/m/Y') }}
                         au {{ \Carbon\Carbon::parse(request('date_depart'))->format('d/m/Y') }}
@@ -82,7 +82,7 @@
                         | {{ request('nb_enfants') }} enfant(s)
                     @endif
                     @if (request('nb_bebes') > 0)
-                        | {{ request('nb_bebes') }} bebe(s) gratuit
+                        | {{ request('nb_bebes') }} bébé(s) gratuit
                     @endif
                 </p>
             </div>
@@ -147,10 +147,10 @@ $reservationUrl =
                                 <h3 class="text-xl font-bold text-gray-800">{{ $chambre->nom }}</h3>
                                 <div class="flex items-center gap-2 mt-1">
                                     <i class="fas fa-users text-amber-500 text-sm"></i>
-                                    <span class="text-gray-500 text-sm">Capacite: {{ $chambre->nb_personnes_max }}
+                                    <span class="text-gray-500 text-sm">Capacité : {{ $chambre->nb_personnes_max }}
                                         personnes</span>
                                     @if (!$capaciteOk && (request('nb_adultes') || request('nb_enfants')))
-                                        <span class="text-red-500 text-xs ml-2">Capacite depassee</span>
+                                        <span class="text-red-500 text-xs ml-2">Capacité dépassée</span>
                                     @endif
                                 </div>
                                 <p class="text-gray-600 text-sm mt-2">{{ Str::limit($chambre->description, 100) }}</p>
@@ -174,7 +174,7 @@ $reservationUrl =
                                                     </p>
                                                 @endif
                                                 @if ($nbBebes > 0)
-                                                    <p class="text-xs text-green-600">{{ $nbBebes }} bebe(s)
+                                                    <p class="text-xs text-green-600">{{ $nbBebes }} bébé(s)
                                                         gratuit(s)</p>
                                                 @endif
                                             </div>
@@ -182,7 +182,7 @@ $reservationUrl =
                                             <a href="{{ $reservationUrl }}"
                                                 class="btn-primary px-4 py-2 text-white text-sm font-semibold flex items-center gap-2">
                                                 <i class="fas fa-calendar-check"></i>
-                                                Reserver
+                                                Réserver
                                             </a>
                                         </div>
                                     </div>
@@ -195,7 +195,7 @@ $reservationUrl =
                 <div class="text-center py-12 bg-white rounded-xl shadow">
                     <i class="fas fa-bed text-6xl text-gray-300 mb-4"></i>
                     <h3 class="text-xl font-semibold text-gray-600">Aucune chambre disponible</h3>
-                    <p class="text-gray-400 mt-2">Veuillez modifier vos criteres de recherche</p>
+                    <p class="text-gray-400 mt-2">Veuillez modifier vos critères de recherche</p>
                     <a href="{{ route('chambres.index') }}" class="inline-block mt-4 text-amber-600 hover:underline">
                         Effacer les filtres
                     </a>
